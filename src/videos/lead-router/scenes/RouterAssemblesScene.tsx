@@ -3,39 +3,45 @@ import {useCurrentFrame, useVideoConfig} from "remotion";
 import {EASING} from "../../../theme";
 import {CAM_ALL} from "../layout";
 import {BRANCHES} from "../data";
-import {Stage, ramp, type BranchState, type LaneState} from "./_rig";
-import {D, assembleStagger} from "../../../motion/timing";
-
-const edgeDrawAt = (t: number, start: number) => ramp(t, start, start + D.edgeDraw);
+import {Stage, type BranchState, type LaneState} from "./_rig";
+import {ramp, chainAssembly, fanAssembly} from "../../../motion/timing";
 
 // Scene 1 — the-router-assembles [assemble]. The workflow builds in flow
 // order: Start → edge → Classify → edge → Condition (three branch rows
-// reveal) → three branch fan edges → three Table blocks. Static CAM_ALL.
-// Exit: chain + three lanes assembled idle, CAM_ALL.
+// reveal) → three branch fan edges, each with its Table block landing at the
+// edge's tip. Static CAM_ALL. Exit: chain + three lanes assembled idle.
+//
+// Assembly grammar comes from the coupled helpers — `chainAssembly` for the
+// spine, `fanAssembly` for the branch lanes — so an edge can NEVER be drawn to
+// a block that doesn't exist yet (the wire lands ON its appearing block). We do
+// not hand-pick separate node/edge start times; that is exactly what lets a
+// fan's three edges hang in empty space before the tables show up.
 export const RouterAssemblesScene: React.FC = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 
-	// Flow-order assembly (assembleStagger: ~1s gaps, EASING.out reveals).
-	const start = assembleStagger(t, 0);
-	const e1 = edgeDrawAt(t, 0.7);
-	const classify = assembleStagger(t, 1);
-	const e2 = edgeDrawAt(t, 1.7);
-	const cond = assembleStagger(t, 2);
-	// Three branch rows reveal in sequence after the Condition appears.
-	const branchReveal = (i: number) => ramp(t, 3.0 + i * 0.45, 3.0 + i * 0.45 + 0.5, EASING.out);
-	// Branch fan edges draw after the rows, then the Table blocks appear.
-	const branchEdgeP = (i: number) => ramp(t, 4.6 + i * 0.4, 4.6 + i * 0.4 + 0.6);
-	const tableReveal = (i: number) => assembleStagger(t, 0, 1.0, 5.6 + i * 0.5);
+	// The spine: Start(0) → edge0 → Classify(1) → edge1 → Condition(2).
+	const A = chainAssembly(t);
+	const start = A.node(0);
+	const e1 = A.edge(0);
+	const classify = A.node(1);
+	const e2 = A.edge(1);
+	const cond = A.node(2);
+	// Branch rows reveal just after the Condition lands.
+	const branchReveal = (i: number) =>
+		ramp(t, A.nodeStart(2) + 0.5 + i * 0.45, A.nodeStart(2) + 0.5 + i * 0.45 + 0.5, EASING.out);
+	// The fan: each lane's edge draws and ITS Table block lands at the tip,
+	// staggered per-lane — never all-edges-then-all-blocks.
+	const F = fanAssembly(t, BRANCHES.length, {t0: A.end(3) + 0.5});
 
 	const branches: Record<number, BranchState> = {};
 	const lanes: Record<number, LaneState> = {};
 	BRANCHES.forEach((_, i) => {
 		branches[i] = {reveal: branchReveal(i)};
 		lanes[i] = {
-			edge: {progress: branchEdgeP(i)},
-			tbl: {opacity: tableReveal(i)},
+			edge: {progress: F.edge(i)},
+			tbl: {opacity: F.node(i)},
 		};
 	});
 

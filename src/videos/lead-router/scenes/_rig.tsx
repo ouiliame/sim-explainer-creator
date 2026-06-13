@@ -385,22 +385,17 @@ export const Stage: React.FC<StageProps> = ({
 								columns={HOT_COLUMNS}
 								rows={hotRows(hotFillMix)}
 								cellTextOpacity={hotRowTextOp(hotFillMix)}
+								// The green write-tint is the table's own business: it
+								// renders inside the new row's grid cells (clipped + aligned
+								// by construction), pulsing then settling to residue. Never an
+								// overlay div — that re-derives the cell geometry by hand.
+								cellTint={(_c, r) =>
+									r === HOT_NEW_ROW && hotFillTint > 0
+										? {kind: "output", strength: hotFillTint}
+										: null
+								}
 							/>
 						</div>
-						{/* Green output tint on the written (new) row, decaying to residue. */}
-						{hotFillTint > 0 ? (
-							<div
-								style={{
-									position: "absolute",
-									left: HOT_TABLE_X + 80,
-									top: HOT_TABLE_Y + 68 + 3 * 72,
-									width: 3 * 320,
-									height: 72 - 2,
-									backgroundColor: `rgba(51,196,130,${0.22 * hotFillTint})`,
-									pointerEvents: "none",
-								}}
-							/>
-						) : null}
 						{/* A small "hot-leads" caption sits above the table — it's the
 						    table's name, the surface this lane writes (not a sentence). */}
 						<div
@@ -424,14 +419,16 @@ export const Stage: React.FC<StageProps> = ({
 	);
 };
 
+// The destination table is seeded with 3 rows; the run appends this one.
+const HOT_NEW_ROW = 3;
+
 // Per-cell text opacity for the destination table: the new row's cells dip
 // through empty as fillMix crosses 0.5 (DipSwap idiom), like market-desk's
 // board fill. Seeded rows are always full.
 const hotRowTextOp =
 	(fillMix: number) =>
 	(_col: number, row: number): number => {
-		const NEW_ROW = 3; // 3 seeded + this
-		if (row !== NEW_ROW) return 1;
+		if (row !== HOT_NEW_ROW) return 1;
 		if (fillMix <= 0) return 1; // empty cell, no text — opacity irrelevant
 		return Math.min(1, Math.abs(fillMix - 0.5) * 4);
 	};
