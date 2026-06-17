@@ -841,6 +841,47 @@ export const RouterGlyphW: React.FC<{size?: number}> = ({size = 16 * S}) => (
 	</svg>
 );
 
+// Loop block glyph — a Repeat mark (lucide repeat), white on the start-blue
+// chip (the Loop header uses BLOCK_COLORS.start). Stroke-based.
+export const RepeatGlyphW: React.FC<{size?: number}> = ({size = 16 * S}) => (
+	<svg
+		width={size}
+		height={size}
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="#ffffff"
+		strokeWidth="2"
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<path d="m17 2 4 4-4 4" />
+		<path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+		<path d="m7 22-4-4 4-4" />
+		<path d="M21 13v1a4 4 0 0 1-4 4H3" />
+	</svg>
+);
+
+// Workflow block glyph (apps/sim — the subworkflow block uses the indigo chip
+// BLOCK_COLORS.workflow). A workflow/git-fork-style mark, white stroke.
+export const WorkflowGlyphW: React.FC<{size?: number}> = ({size = 16 * S}) => (
+	<svg
+		width={size}
+		height={size}
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="#ffffff"
+		strokeWidth="2"
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<rect width="8" height="8" x="3" y="3" rx="2" />
+		<path d="M7 11v4a2 2 0 0 0 2 2h4" />
+		<rect width="8" height="8" x="13" y="13" rx="2" />
+	</svg>
+);
+
 // Smooth-step edge between two points, matching React Flow's getSmoothStepPath
 // look (rounded 90° turns). Draw progress 0..1 via strokeDasharray.
 // Native docs stroke is 1.5px on var(--wp-edge); at the ×1.5 block scale that

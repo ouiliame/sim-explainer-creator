@@ -59,6 +59,8 @@ export {
 	SlackGlyphW,
 	ConditionGlyphW,
 	RouterGlyphW,
+	RepeatGlyphW,
+	WorkflowGlyphW,
 	HumanGlyphW,
 	type SimBlockRow,
 	type SimBlockBranch,

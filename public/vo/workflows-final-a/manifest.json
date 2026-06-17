@@ -1,0 +1,52 @@
+{
+  "scenes": [
+    {
+      "at": 0,
+      "file": "01.mp3",
+      "name": "the-workflow",
+      "audioSec": 14.524081632653061,
+      "durationSec": 15.3,
+      "hash": "c6b58d07b2bb7bb6"
+    },
+    {
+      "at": 15.3,
+      "file": "02.mp3",
+      "name": "a-block-up-close",
+      "audioSec": 12.251428571428571,
+      "durationSec": 13,
+      "hash": "1257d7a2a117c787"
+    },
+    {
+      "at": 28.3,
+      "file": "03.mp3",
+      "name": "data-flows",
+      "audioSec": 10.396734693877551,
+      "durationSec": 11.1,
+      "hash": "d044a2da55faba84"
+    },
+    {
+      "at": 39.4,
+      "file": "04.mp3",
+      "name": "the-fan",
+      "audioSec": 12.120816326530612,
+      "durationSec": 12.9,
+      "hash": "d57c34590b160492"
+    },
+    {
+      "at": 52.3,
+      "file": "05.mp3",
+      "name": "one-run-logged",
+      "audioSec": 7.523265306122449,
+      "durationSec": 10,
+      "hash": "6357188d42cd10c3"
+    },
+    {
+      "at": 62.3,
+      "file": "06.mp3",
+      "name": "growing-outro",
+      "audioSec": 32.44408163265306,
+      "durationSec": 33.2,
+      "hash": "a1eae396d3fa05cc"
+    }
+  ]
+}
