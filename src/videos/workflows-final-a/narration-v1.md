@@ -25,6 +25,6 @@ From there the run fans out: the Slack and Table blocks run in parallel on the r
 
 Every run is recorded, so you can select any block and inspect exactly what it received and what it produced.
 
-## 6. growing-outro — min 21s
+## 6. growing-outro — min 12s
 
-And the same simple chain is only the beginning. A condition splices into the flow and splits it into branches, the existing blocks parting to make room. A loop runs its own pipeline over each item, a sub-workflow folds in, and parallel agents fan back together. Sim is built of simple primitives that compose into anything you can imagine. Start small, and the workflow grows with you. We're excited to have you on the journey.
+And the same simple chain is only the beginning. Sim is built of simple primitives that compose into anything you can imagine. Start small, and the workflow grows with you. We're excited to have you on the journey.

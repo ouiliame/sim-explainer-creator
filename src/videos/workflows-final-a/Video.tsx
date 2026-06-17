@@ -32,7 +32,7 @@ const BASE_SCENES: SceneDef[] = [
 	{name: "data-flows", durationSec: 10, Component: DataFlowsScene},
 	{name: "the-fan", durationSec: 9, Component: TheFanScene},
 	{name: "one-run-logged", durationSec: 10, Component: OneRunLoggedScene},
-	{name: "growing-outro", durationSec: 21, Component: GrowOutroScene},
+	{name: "growing-outro", durationSec: 12, Component: GrowOutroScene},
 ];
 
 export const SCENES: SceneDef[] = BASE_SCENES.map((s) => ({

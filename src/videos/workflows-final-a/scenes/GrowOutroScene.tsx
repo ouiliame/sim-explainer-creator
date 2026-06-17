@@ -76,7 +76,7 @@ const Ref: React.FC<{tag: string; value: React.ReactNode; resolve: number}> = ({
 	resolve > 0.001 ? <ResolvedTag tag={tag} value={value} glow={0} resolve={resolve} /> : <Tag text={tag} />;
 
 export const GrowOutroScene: React.FC = () => {
-	const t = useCurrentFrame() / useVideoConfig().fps;
+	const t = (useCurrentFrame() / useVideoConfig().fps) * 2; // 2× animation speed
 	const pal = usePalette();
 	const L = growLayout(t);
 	const camT = cameraTo(L.cam.px, L.cam.py, L.cam.s);
