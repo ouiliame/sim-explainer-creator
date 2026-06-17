@@ -1,8 +1,11 @@
 {
-  "default": "QRGnSWaTwVtMYh87riV0",
+  "default": "zHVz1n45E6vWIQ3Vcmkv",
   "voices": {
-    "william": "QRGnSWaTwVtMYh87riV0",
+    "william": "zHVz1n45E6vWIQ3Vcmkv",
     "jony": "M5lSFiV8wa1aYNbadPOy"
   },
-  "_note": "ElevenLabs voice IDs. Pass to vo-sync via --voice <id>. 'william' is the series default; 'jony' (M5lS) was the prior canon. Add new voices here as name -> id."
+  "params": {
+    "william": { "similarity": 1.0, "style": 0.45 }
+  },
+  "_note": "ElevenLabs voice IDs. Pass to vo-sync via --voice <id>. 'william' (zHVz1n…) is the REAL William voice and the series default — render it with --similarity 1.0 --style 0.45 (see params). The prior 'william' id QRGnSWaTwVtMYh87riV0 was mislabeled and is retired. 'jony' (M5lS) was the prior canon. Add new voices here as name -> id, and their non-default synth params under params."
 }

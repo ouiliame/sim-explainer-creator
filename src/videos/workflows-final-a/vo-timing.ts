@@ -4,10 +4,10 @@
 // after massaging narration; delete this file's entries to revert to
 // authored timing.
 export const VO_TIMING: Record<string, number> = {
-	"the-workflow": 14.6,
-	"a-block-up-close": 13.5,
-	"data-flows": 11.8,
-	"the-fan": 16.4,
+	"the-workflow": 10.7,
+	"a-block-up-close": 13.4,
+	"data-flows": 10,
+	"the-fan": 10.9,
 	"one-run-logged": 10,
-	"growing-outro": 17.8,
+	"growing-outro": 13.9,
 };

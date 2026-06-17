@@ -52,7 +52,7 @@ export const RemotionRoot: React.FC = () => (
 					width={1920}
 					height={1080}
 					schema={themeSchema}
-					defaultProps={{theme: "dark" as const, dots: false}}
+					defaultProps={{theme: "light" as const, dots: false}}
 				/>
 				{video.scenes.map((scene, i) => (
 					<Composition
@@ -64,7 +64,7 @@ export const RemotionRoot: React.FC = () => (
 						width={1920}
 						height={1080}
 						schema={themeSchema}
-						defaultProps={{theme: "dark" as const, dots: false}}
+						defaultProps={{theme: "light" as const, dots: false}}
 					/>
 				))}
 			</React.Fragment>

@@ -202,6 +202,17 @@ type Props = {
  * selected block produced (Output) — named, typed values remembered under the
  * block's name.
  */
+// Themed selection fill: the active-surface color at opacity `a`, composited
+// over whatever sits behind the row. Derived from the palette so it tracks the
+// theme (light #ececec / dark #2c2c2c) — never a hardcoded dark literal.
+const hexA = (hex: string, a: number): string => {
+	const n = hex.replace("#", "");
+	const r = parseInt(n.slice(0, 2), 16);
+	const g = parseInt(n.slice(2, 4), 16);
+	const b = parseInt(n.slice(4, 6), 16);
+	return `rgba(${r}, ${g}, ${b}, ${a})`;
+};
+
 export const OutputBundle: React.FC<Props> = ({
 	logs,
 	values,
@@ -261,8 +272,9 @@ export const OutputBundle: React.FC<Props> = ({
 								gap: 8,
 								borderRadius: 6,
 								padding: "0 8px",
-								// rgba(44,44,44,1) === P.active over the panel bg.
-								background: sel > 0 ? `rgba(44, 44, 44, ${sel})` : undefined,
+								// Themed active surface at opacity `sel` (light #ececec /
+								// dark #2c2c2c) — palette-derived so it tracks the theme.
+								background: sel > 0 ? hexA(pal.surfaceActive, sel) : undefined,
 								opacity: row.reveal ?? 1,
 							}}
 						>

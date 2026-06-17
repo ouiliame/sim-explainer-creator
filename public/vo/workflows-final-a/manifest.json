@@ -4,49 +4,49 @@
       "at": 0,
       "file": "01.mp3",
       "name": "the-workflow",
-      "audioSec": 13.871020408163265,
-      "durationSec": 14.6,
-      "hash": "c6b58d07b2bb7bb6"
+      "audioSec": 9.926530612244898,
+      "durationSec": 10.7,
+      "hash": "9ee7c6f1f2fffdfc"
     },
     {
-      "at": 14.6,
+      "at": 10.7,
       "file": "02.mp3",
       "name": "a-block-up-close",
-      "audioSec": 12.721632653061224,
-      "durationSec": 13.5,
-      "hash": "1257d7a2a117c787"
+      "audioSec": 12.617142857142857,
+      "durationSec": 13.4,
+      "hash": "f19fc06cb26430db"
     },
     {
-      "at": 28.1,
+      "at": 24.1,
       "file": "03.mp3",
       "name": "data-flows",
-      "audioSec": 11.049795918367346,
-      "durationSec": 11.8,
-      "hash": "d044a2da55faba84"
+      "audioSec": 7.96734693877551,
+      "durationSec": 10,
+      "hash": "c94c3e6e53796d5c"
     },
     {
-      "at": 39.900000000000006,
+      "at": 34.1,
       "file": "04.mp3",
       "name": "the-fan",
-      "audioSec": 15.699591836734694,
-      "durationSec": 16.4,
-      "hash": "d57c34590b160492"
+      "audioSec": 10.161632653061224,
+      "durationSec": 10.9,
+      "hash": "651c73b10a6bd096"
     },
     {
-      "at": 56.300000000000004,
+      "at": 45,
       "file": "05.mp3",
       "name": "one-run-logged",
-      "audioSec": 8.176326530612245,
+      "audioSec": 7.1053061224489795,
       "durationSec": 10,
-      "hash": "6357188d42cd10c3"
+      "hash": "eb944be83900007a"
     },
     {
-      "at": 66.30000000000001,
+      "at": 55,
       "file": "06.mp3",
       "name": "growing-outro",
-      "audioSec": 17.03183673469388,
-      "durationSec": 17.8,
-      "hash": "0eae1edabc4822b5"
+      "audioSec": 13.139591836734693,
+      "durationSec": 13.9,
+      "hash": "ac8c1729e1e16d7a"
     }
   ]
 }
